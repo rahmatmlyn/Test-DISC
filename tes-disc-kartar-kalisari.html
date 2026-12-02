@@ -1,0 +1,265 @@
+<title>Tes DISC Kartar Kalisari</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tes gaya perilaku DISC untuk peserta LDK Karang Taruna Kelurahan Kalisari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a test sheet peserta LDK fill on their phone
+   IDEA the printed DISC answer sheet: numbered item card, P and K boxes to mark
+   PICTURE the live item card large, then the result profile as four diverging bars
+   COLOUR white ground, Karang Taruna red leading, yellow support, D/I/S/C colours for results
+   TYPE Plus Jakarta Sans 800 display + 400/600 text (same as materi LDK)
+   LAYOUT laptop: card centred 640px with progress strip above; phone: title, strip, card, nav buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141819);--ink:light-dark(#1d2226,#eceeea);--muted:light-dark(#5b636b,#a2aab0);
+--line:light-dark(#d9ddd6,#30383b);--soft:light-dark(#f3f4f1,#1c2224);--red:light-dark(#b3122e,#e0465c);--onred:light-dark(#fff,#141819);
+--yel:light-dark(#e2a00c,#f2ba3e);--yelsoft:light-dark(#fbefcf,#3a3120);
+--D:light-dark(#c0392b,#ec6a5b);--I:light-dark(#c98a00,#f2ba3e);--S:light-dark(#2e8b57,#5fc08a);--C:light-dark(#2c6fb7,#6aa5e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--red);color:var(--onred);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px;border-bottom:6px solid var(--yel)}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.top p{margin:6px 0 0;opacity:.92;font-size:15px}
+main{padding-block:24px 56px}
+.card{border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg)}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);padding:12px 16px;border-bottom:1.5px solid var(--ink)}
+.card-h b{font-size:20px;font-weight:800}
+.card-h span{font-size:14px;color:var(--muted)}
+.colh{display:grid;grid-template-columns:1fr 64px 64px;font-size:13px;font-weight:700;color:var(--muted);padding:8px 16px 0;text-align:center}
+.colh :first-child{text-align:left}
+.row{display:grid;grid-template-columns:auto 1fr 64px 64px;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .l{font-weight:800;color:var(--muted);width:18px}
+.row .w{font-size:clamp(18px,3.4vw,21px);font-weight:600;line-height:1.25}
+.mark{height:52px;border:1.5px solid var(--ink);border-radius:10px;background:none;font-weight:800;font-size:16px;cursor:pointer;color:var(--muted)}
+.mark:hover{background:var(--soft)}
+.mark[aria-pressed=true].p{background:var(--red);border-color:var(--red);color:var(--onred)}
+.mark[aria-pressed=true].k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hint{margin:12px 2px 0;font-size:14px;color:var(--muted);min-height:22px}
+.hint.ok{color:var(--S)}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0 0 16px}
+.strip button{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;padding:0}
+.strip button.done{background:var(--yelsoft);border-color:var(--yel);color:var(--ink)}
+.strip button.cur{border:2px solid var(--red);color:var(--red)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:var(--onred)}
+.btn:disabled{opacity:.4;cursor:default}
+.start{display:grid;gap:18px}
+.start h2,.res h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.steps{margin:0;padding-left:22px}.steps li{margin-bottom:6px}
+.field{display:grid;gap:6px}.field label{font-weight:700;font-size:15px}
+.field input{font-size:16px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.ex{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:0}
+.res{display:grid;gap:22px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.big{width:112px;height:112px;border-radius:16px;display:grid;place-items:center;font-size:72px;font-weight:800;color:#fff;line-height:1}
+.hero h2{font-size:clamp(24px,4.5vw,32px);line-height:1.1}
+.hero p{margin:4px 0 0;color:var(--muted)}
+.gaya{display:inline-block;margin-top:8px;font-weight:800;background:var(--yelsoft);border-radius:8px;padding:2px 10px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:28px 1fr 1fr 44px;align-items:center;gap:0}
+.bar .t{font-weight:800;font-size:20px}
+.bar .neg,.bar .pos{height:26px;position:relative}
+.bar .neg{border-right:2px solid var(--ink)}
+.bar .neg i{position:absolute;right:0;top:3px;bottom:3px;border-radius:4px 0 0 4px}
+.bar .pos i{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 4px 4px 0}
+.bar .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:28px 1fr 1fr 44px;font-size:13px;color:var(--muted)}
+.axis span:nth-child(2){text-align:left}.axis span:nth-child(3){text-align:right}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prof div{border-top:3px solid var(--line);padding-top:8px}
+.prof b{display:block;font-size:14px}
+.prof p{margin:2px 0 0;font-size:15px}
+.code{border:1.5px dashed var(--muted);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.code h3{margin:0;font-size:16px}
+.code pre{margin:0;font:700 17px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;overflow-x:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+.small{font-size:14px;color:var(--muted);margin:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--soft)}
+@media(max-width:600px){
+.colh,.row{grid-template-columns:auto 1fr 54px 54px;gap:10px;padding-inline:12px}
+.colh{grid-template-columns:1fr 54px 54px}
+.strip{grid-template-columns:repeat(8,minmax(0,1fr))}
+.prof{grid-template-columns:1fr}
+.big{width:84px;height:84px;font-size:52px}
+.two{grid-template-columns:1fr}}
+</style>
+
+<header class="top band"><div class="wrap">
+<h1>Tes Gaya Perilaku DISC</h1>
+<p>LDK Karang Taruna Kelurahan Kalisari</p>
+</div></header>
+<main class="band"><div class="wrap" id="app"></div></main>
+
+<script>
+{
+const ITEMS=[[["Tegas","D"],["Ramah","I"],["Sabar","S"],["Teliti","C"]],[["Antusias","I"],["Berani","D"],["Tenang","S"],["Rapi","C"]],[["Kompetitif","D"],["Analitis","C"],["Setia","S"],["Mudah bergaul","I"]],[["Pendengar yang baik","S"],["Hati-hati","C"],["Suka tantangan","D"],["Ekspresif","I"]],[["Optimis","I"],["Disiplin","C"],["Lugas","D"],["Konsisten","S"]],[["Taat aturan","C"],["Persuasif","I"],["Suka menolong","S"],["Berorientasi hasil","D"]],[["Ceria","I"],["Mandiri","D"],["Stabil","S"],["Perfeksionis","C"]],[["Suka bercerita","I"],["Sistematis","C"],["Rendah hati","S"],["Cepat memutuskan","D"]],[["Spontan","I"],["Kooperatif","S"],["Logis","C"],["Gigih","D"]],[["Akurat","C"],["Suka memimpin","D"],["Santai","S"],["Menyenangkan","I"]],[["Percaya diri","D"],["Dapat diandalkan","S"],["Pandai memotivasi","I"],["Detail","C"]],[["Terencana","C"],["Pantang menyerah","D"],["Menghindari konflik","S"],["Suka keramaian","I"]],[["Kritis","C"],["Ambisius","D"],["Hangat","I"],["Pengertian","S"]],[["Tertib","C"],["Lemah lembut","S"],["Kreatif","I"],["Berinisiatif","D"]],[["Penuh semangat","I"],["Berani ambil risiko","D"],["Suka rutinitas","S"],["Objektif","C"]],[["Cermat","C"],["Tangguh","D"],["Komunikatif","I"],["Pemaaf","S"]],[["Humoris","I"],["Patuh prosedur","C"],["Fokus pada target","D"],["Bersahabat","S"]],[["Suka mendukung","S"],["Waspada","C"],["Mudah percaya","I"],["Teguh pendirian","D"]],[["Berpikir mendalam","C"],["Suka bertindak cepat","D"],["Inspiratif","I"],["Penurut","S"]],[["Populer","I"],["Terukur","C"],["Tekun","S"],["Pendobrak","D"]],[["Menjaga standar","C"],["Cinta damai","S"],["Sulit diatur","D"],["Suka tampil","I"]],[["Penuh tekad","D"],["Tidak terburu-buru","S"],["Pandai meyakinkan","I"],["Faktual","C"]],[["Pembawa keceriaan","I"],["Peduli","S"],["Berwibawa","D"],["Rasional","C"]],[["Penuh pertimbangan","C"],["Suka mengendalikan","D"],["Riang","I"],["Mudah beradaptasi","S"]]];
+const PROF={"D":["Dominance","Si Pendobrak","Tegas, berorientasi hasil, suka tantangan, cepat mengambil keputusan.","Berani memimpin, mampu mengambil keputusan di saat sulit, mendorong tim mencapai target.","Kesabaran, mau mendengarkan pendapat orang lain, tidak terlalu memaksakan kehendak.","Ketua atau koordinator kegiatan, penanggung jawab lapangan, pengambil keputusan saat situasi darurat.","Langsung ke inti masalah, beri pilihan dan tanggung jawab yang jelas, hindari bertele-tele."],"I":["Influence","Si Penggerak Semangat","Ramah, antusias, komunikatif, senang bergaul dan tampil.","Membangun suasana, memotivasi orang lain, pandai meyakinkan dan menjalin relasi.","Fokus dan konsistensi, ketelitian pada detail, menepati rencana yang sudah dibuat.","Humas, MC, publikasi dan media sosial, penggalangan peserta atau sponsor.","Ajak berdiskusi dengan hangat, beri ruang menyampaikan ide, apresiasi kontribusinya."],"S":["Steadiness","Si Penjaga Kekompakan","Sabar, tenang, setia, pendengar yang baik, menjaga keharmonisan.","Dapat diandalkan, konsisten, menjaga kekompakan tim, suportif kepada anggota lain.","Keberanian menyampaikan pendapat, kesiapan menghadapi perubahan dan konflik.","Logistik, konsumsi, pendamping peserta, penjaga keberlangsungan program rutin.","Bicara dengan tenang, jelaskan perubahan secara bertahap, tunjukkan dukungan dan rasa aman."],"C":["Compliance","Si Pemikir Teliti","Teliti, sistematis, analitis, taat aturan, menjaga kualitas.","Perencanaan matang, akurat dalam data dan administrasi, kritis terhadap risiko.","Fleksibilitas, kecepatan mengambil keputusan, tidak terlalu perfeksionis.","Sekretaris, bendahara, penyusun rundown dan TOR, evaluasi program.","Siapkan data dan alasan yang jelas, beri waktu untuk berpikir, hindari keputusan mendadak."]};
+const T=["D","I","S","C"], L=["A","B","C","D"], N=ITEMS.length, KEY="disc-kalisari-v1";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank=()=>({view:"start",nama:"",kel:"",cur:0,p:Array(N).fill(null),k:Array(N).fill(null)});
+let S=blank(), timer=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&Array.isArray(v.p)&&v.p.length===N)return v}catch(e){}return null}
+const done=i=>S.p[i]!==null&&S.k[i]!==null;
+const nDone=()=>S.p.filter((_,i)=>done(i)).length;
+
+function render(){
+  save();
+  if(S.view==="start") return renderStart();
+  if(S.view==="test") return renderTest();
+  renderResult();
+}
+
+function renderStart(){
+  const resume=nDone()>0;
+  app.innerHTML=`<section class="start">
+  <div><h2>Kenali gaya perilakumu</h2><p class="small" style="margin-top:4px">24 nomor, sekitar 10 menit. Tidak ada jawaban benar atau salah, dan tidak ada tipe yang lebih baik dari yang lain.</p></div>
+  <ol class="steps">
+    <li>Setiap nomor berisi 4 kata.</li>
+    <li>Tekan <b>P</b> pada satu kata yang <b>paling</b> menggambarkan dirimu.</li>
+    <li>Tekan <b>K</b> pada satu kata yang <b>paling tidak</b> menggambarkan dirimu.</li>
+    <li>Jawab sesuai dirimu sehari-hari, bukan seperti yang kamu inginkan.</li>
+  </ol>
+  <div class="ex"><b>Contoh:</b> dari Pendiam, Bersemangat, Pemalu, Teliti, jika kamu orang yang bersemangat dan jarang diam, tekan P pada Bersemangat dan K pada Pendiam.</div>
+  <form id="f" class="start" novalidate>
+    <div class="two">
+      <div class="field"><label for="nama">Nama</label><input id="nama" autocomplete="name" value="${esc(S.nama)}" required></div>
+      <div class="field"><label for="kel">Kelompok</label><input id="kel" value="${esc(S.kel)}" placeholder="Misal: 3"></div>
+    </div>
+    <p class="err" id="err"></p>
+    <div class="nav" style="margin-top:0">
+      <button class="btn main" type="submit">${resume?`Lanjutkan (${nDone()}/24 terjawab)`:"Mulai tes"}</button>
+      ${resume?`<button class="btn" type="button" id="reset">Mulai dari awal</button>`:""}
+    </div>
+  </form></section>`;
+  document.getElementById("f").addEventListener("submit",e=>{
+    e.preventDefault();
+    const n=document.getElementById("nama").value.trim();
+    if(!n){document.getElementById("err").textContent="Isi nama terlebih dahulu.";document.getElementById("nama").focus();return}
+    S.nama=n;S.kel=document.getElementById("kel").value.trim();
+    S.view=nDone()===N?"result":"test";if(S.view==="test"&&done(S.cur))S.cur=Math.max(0,S.p.findIndex((_,i)=>!done(i)));render();
+  });
+  const r=document.getElementById("reset");
+  if(r)r.addEventListener("click",()=>{const n=S.nama,k=S.kel;S=blank();S.nama=n;S.kel=k;render()});
+}
+
+function renderTest(){
+  const i=S.cur, it=ITEMS[i];
+  const strip=ITEMS.map((_,j)=>`<button class="${done(j)?"done":""} ${j===i?"cur":""}" data-go="${j}" aria-label="Nomor ${j+1}${done(j)?", terjawab":""}">${j+1}</button>`).join("");
+  let hint="";
+  if(S.p[i]===null&&S.k[i]===null)hint="Pilih satu P dan satu K.";
+  else if(S.p[i]===null)hint="Sekarang pilih P, kata yang paling menggambarkan dirimu.";
+  else if(S.k[i]===null)hint="Sekarang pilih K, kata yang paling tidak menggambarkan dirimu.";
+  else hint="Lengkap.";
+  const all=nDone()===N;
+  app.innerHTML=`<nav class="strip" aria-label="Nomor soal">${strip}</nav>
+  <div class="card" role="group" aria-labelledby="qh">
+    <div class="card-h"><b id="qh">No. ${i+1}</b><span>${esc(S.nama)} · ${nDone()} dari 24 terjawab</span></div>
+    <div class="colh"><span>Kata</span><span>P</span><span>K</span></div>
+    ${it.map(([w],j)=>`<div class="row"><span class="l">${L[j]}</span><span class="w">${esc(w)}</span>
+      <button class="mark p" data-p="${j}" aria-pressed="${S.p[i]===j}" aria-label="Paling sesuai: ${esc(w)}">P</button>
+      <button class="mark k" data-k="${j}" aria-pressed="${S.k[i]===j}" aria-label="Paling tidak sesuai: ${esc(w)}">K</button></div>`).join("")}
+  </div>
+  <p class="hint ${done(i)?"ok":""}" aria-live="polite">${hint}</p>
+  <div class="nav">
+    <button class="btn" id="prev" ${i===0?"disabled":""}>Sebelumnya</button>
+    ${all?`<button class="btn main" id="fin">Lihat hasil</button>`:`<button class="btn main" id="next" ${i===N-1?"disabled":""}>Berikutnya</button>`}
+  </div>
+  ${!all&&i===N-1&&done(i)?`<p class="small" style="margin-top:12px">Masih ada nomor yang belum lengkap. Nomor yang sudah terjawab berwarna kuning di atas.</p>`:""}`;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.cur=+b.dataset.go;render()});
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>pick("p",+b.dataset.p));
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>pick("k",+b.dataset.k));
+  document.getElementById("prev").onclick=()=>{S.cur--;render()};
+  const nx=document.getElementById("next"); if(nx)nx.onclick=()=>{S.cur++;render()};
+  const fn=document.getElementById("fin"); if(fn)fn.onclick=()=>{S.view="result";render();window.scrollTo(0,0)};
+}
+
+function pick(kind,j){
+  const i=S.cur, other=kind==="p"?"k":"p";
+  S[kind][i]=S[kind][i]===j?null:j;
+  if(S[other][i]===j)S[other][i]=null;
+  clearTimeout(timer);
+  render();
+  if(done(i)&&nDone()<N){
+    timer=setTimeout(()=>{const nxt=S.p.findIndex((_,x)=>x>i&&!done(x));const any=S.p.findIndex((_,x)=>!done(x));S.cur=nxt>=0?nxt:any;render()},450);
+  }else if(nDone()===N){
+    timer=setTimeout(()=>{S.view="result";render();window.scrollTo(0,0)},500);
+  }
+}
+
+function score(){
+  const P={},K={};T.forEach(t=>{P[t]=0;K[t]=0});
+  ITEMS.forEach((it,i)=>{P[it[S.p[i]][1]]++;K[it[S.k[i]][1]]++});
+  const sc=T.map((t,o)=>({t,p:P[t],k:K[t],s:P[t]-K[t],rank:P[t]-K[t]+P[t]/100+(4-o)/10000}));
+  const order=[...sc].sort((a,b)=>b.rank-a.rank);
+  return {sc,dom:order[0].t,gaya:order[0].t+order[1].t};
+}
+
+function renderResult(){
+  const {sc,dom,gaya}=score(), pr=PROF[dom], max=Math.max(8,...sc.map(x=>Math.abs(x.s)));
+  const codeP=S.p.map(x=>L[x]).join(""), codeK=S.k.map(x=>L[x]).join("");
+  const bars=sc.map(x=>{const w=Math.abs(x.s)/max*100,c=`var(--${x.t})`;
+    return `<div class="bar" aria-label="${x.t} skor ${x.s}"><span class="t" style="color:${c}">${x.t}</span>
+    <span class="neg">${x.s<0?`<i style="width:${w}%;background:${c};opacity:.55"></i>`:""}</span>
+    <span class="pos">${x.s>0?`<i style="width:${w}%;background:${c}"></i>`:""}</span>
+    <span class="v">${x.s>0?"+":""}${x.s}</span></div>`}).join("");
+  app.innerHTML=`<section class="res">
+  <div class="hero"><div class="big" style="background:var(--${dom})">${dom}</div>
+    <div><p style="margin:0">${esc(S.nama)}${S.kel?` · Kelompok ${esc(S.kel)}`:""}</p>
+    <h2>${pr[0]}, ${pr[1]}</h2>
+    <span class="gaya">Gaya ${gaya}</span></div></div>
+  <div><h3 style="margin:0 0 10px;font-size:17px">Profil skormu</h3>
+    <div class="bars">${bars}</div>
+    <div class="axis"><span></span><span>jarang muncul</span><span>sering muncul</span><span></span></div>
+    <p class="small" style="margin-top:8px">Skor = jumlah P dikurangi jumlah K, dari -24 sampai 24. Setiap orang punya keempatnya; tipe dominan hanya yang paling sering muncul.</p></div>
+  <div class="prof">
+    <div style="border-color:var(--${dom})"><b>Ciri utama</b><p>${pr[2]}</p></div>
+    <div style="border-color:var(--${dom})"><b>Kekuatan</b><p>${pr[3]}</p></div>
+    <div style="border-color:var(--${dom})"><b>Perlu dikembangkan</b><p>${pr[4]}</p></div>
+    <div style="border-color:var(--${dom})"><b>Peran yang cocok di Karang Taruna</b><p>${pr[5]}</p></div>
+    <div style="border-color:var(--${dom})"><b>Cara berkomunikasi denganmu</b><p>${pr[6]}</p></div>
+    <div style="border-color:var(--${gaya[1]})"><b>Tipe kedua: ${gaya[1]} (${PROF[gaya[1]][0]})</b><p>${PROF[gaya[1]][2]}</p></div>
+  </div>
+  <div class="code"><h3>Tunjukkan ke panitia</h3>
+    <p class="small">Kode jawaban untuk direkap di file Excel (sheet Simulasi Peserta, kolom P1–P24 dan K1–K24).</p>
+    <pre id="code">${esc(S.nama)}${S.kel?" / Kel "+esc(S.kel):""}
+P: ${codeP}
+K: ${codeK}
+D ${sc[0].s} · I ${sc[1].s} · S ${sc[2].s} · C ${sc[3].s} · Gaya ${gaya}</pre>
+    <div class="nav" style="margin-top:4px;justify-content:flex-start"><button class="btn" id="copy">Salin kode</button><span class="small" id="cmsg" aria-live="polite" style="align-self:center"></span></div>
+  </div>
+  <details><summary style="cursor:pointer;font-weight:700">Rincian jumlah P dan K</summary>
+    <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Tipe</th><th>Jumlah P</th><th>Jumlah K</th><th>Skor</th></tr></thead>
+    <tbody>${sc.map(x=>`<tr><td style="font-weight:800;color:var(--${x.t})">${x.t}</td><td>${x.p}</td><td>${x.k}</td><td><b>${x.s}</b></td></tr>`).join("")}</tbody></table></div>
+  </details>
+  <div class="nav" style="justify-content:flex-start">
+    <button class="btn" id="back">Ubah jawaban</button>
+    <button class="btn" id="again">Peserta berikutnya</button>
+  </div>
+  <p class="small">Tes ini alat refleksi untuk LDK, bukan tes psikologi resmi.</p>
+  </section>`;
+  document.getElementById("copy").onclick=async()=>{const m=document.getElementById("cmsg");
+    try{await navigator.clipboard.writeText(document.getElementById("code").textContent);m.textContent="Tersalin."}catch(e){m.textContent="Tidak bisa menyalin otomatis. Foto atau salin teks di atas."}};
+  document.getElementById("back").onclick=()=>{S.view="test";S.cur=0;render()};
+  const ag=document.getElementById("again");
+  ag.onclick=()=>{if(ag.dataset.c){S=blank();render();window.scrollTo(0,0)}else{ag.dataset.c="1";ag.textContent="Yakin? Jawaban ini akan dihapus";ag.classList.add("main")}};
+}
+
+function start(d){const v=(d&&d.p)?d:load();if(v)S=Object.assign(blank(),v);render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
