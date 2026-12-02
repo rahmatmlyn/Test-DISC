@@ -1,116 +1,1215 @@
-<title>Tes DISC Kartar Kalisari</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Tes gaya perilaku DISC untuk peserta LDK Karang Taruna Kelurahan Kalisari.">
+<title>Tes DISC Kartar Kalisari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, a test sheet peserta LDK fill on their phone
-   IDEA the printed DISC answer sheet: numbered item card, P and K boxes to mark
-   PICTURE the live item card large, then the result profile as four diverging bars
-   COLOUR white ground, Karang Taruna red leading, yellow support, D/I/S/C colours for results
-   TYPE Plus Jakarta Sans 800 display + 400/600 text (same as materi LDK)
-   LAYOUT laptop: card centred 640px with progress strip above; phone: title, strip, card, nav buttons */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#141819);--ink:light-dark(#1d2226,#eceeea);--muted:light-dark(#5b636b,#a2aab0);
---line:light-dark(#d9ddd6,#30383b);--soft:light-dark(#f3f4f1,#1c2224);--red:light-dark(#b3122e,#e0465c);--onred:light-dark(#fff,#141819);
---yel:light-dark(#e2a00c,#f2ba3e);--yelsoft:light-dark(#fbefcf,#3a3120);
---D:light-dark(#c0392b,#ec6a5b);--I:light-dark(#c98a00,#f2ba3e);--S:light-dark(#2e8b57,#5fc08a);--C:light-dark(#2c6fb7,#6aa5e6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.top{background:var(--red);color:var(--onred);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px;border-bottom:6px solid var(--yel)}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:720px;margin:0 auto}
-.top h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
-.top p{margin:6px 0 0;opacity:.92;font-size:15px}
-main{padding-block:24px 56px}
-.card{border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg)}
-.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);padding:12px 16px;border-bottom:1.5px solid var(--ink)}
-.card-h b{font-size:20px;font-weight:800}
-.card-h span{font-size:14px;color:var(--muted)}
-.colh{display:grid;grid-template-columns:1fr 64px 64px;font-size:13px;font-weight:700;color:var(--muted);padding:8px 16px 0;text-align:center}
-.colh :first-child{text-align:left}
-.row{display:grid;grid-template-columns:auto 1fr 64px 64px;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
-.row .l{font-weight:800;color:var(--muted);width:18px}
-.row .w{font-size:clamp(18px,3.4vw,21px);font-weight:600;line-height:1.25}
-.mark{height:52px;border:1.5px solid var(--ink);border-radius:10px;background:none;font-weight:800;font-size:16px;cursor:pointer;color:var(--muted)}
-.mark:hover{background:var(--soft)}
-.mark[aria-pressed=true].p{background:var(--red);border-color:var(--red);color:var(--onred)}
-.mark[aria-pressed=true].k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.hint{margin:12px 2px 0;font-size:14px;color:var(--muted);min-height:22px}
-.hint.ok{color:var(--S)}
-.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0 0 16px}
-.strip button{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;padding:0}
-.strip button.done{background:var(--yelsoft);border-color:var(--yel);color:var(--ink)}
-.strip button.cur{border:2px solid var(--red);color:var(--red)}
-.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
-.btn{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;font-weight:700;cursor:pointer}
-.btn.main{background:var(--red);border-color:var(--red);color:var(--onred)}
-.btn:disabled{opacity:.4;cursor:default}
-.start{display:grid;gap:18px}
-.start h2,.res h2{margin:0;font-size:24px;letter-spacing:-.01em}
-.steps{margin:0;padding-left:22px}.steps li{margin-bottom:6px}
-.field{display:grid;gap:6px}.field label{font-weight:700;font-size:15px}
-.field input{font-size:16px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg)}
-.two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-.ex{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
-.err{color:var(--red);font-size:14px;min-height:20px;margin:0}
-.res{display:grid;gap:22px}
-.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
-.big{width:112px;height:112px;border-radius:16px;display:grid;place-items:center;font-size:72px;font-weight:800;color:#fff;line-height:1}
-.hero h2{font-size:clamp(24px,4.5vw,32px);line-height:1.1}
-.hero p{margin:4px 0 0;color:var(--muted)}
-.gaya{display:inline-block;margin-top:8px;font-weight:800;background:var(--yelsoft);border-radius:8px;padding:2px 10px}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:28px 1fr 1fr 44px;align-items:center;gap:0}
-.bar .t{font-weight:800;font-size:20px}
-.bar .neg,.bar .pos{height:26px;position:relative}
-.bar .neg{border-right:2px solid var(--ink)}
-.bar .neg i{position:absolute;right:0;top:3px;bottom:3px;border-radius:4px 0 0 4px}
-.bar .pos i{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 4px 4px 0}
-.bar .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.axis{display:grid;grid-template-columns:28px 1fr 1fr 44px;font-size:13px;color:var(--muted)}
-.axis span:nth-child(2){text-align:left}.axis span:nth-child(3){text-align:right}
-.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.prof div{border-top:3px solid var(--line);padding-top:8px}
-.prof b{display:block;font-size:14px}
-.prof p{margin:2px 0 0;font-size:15px}
-.code{border:1.5px dashed var(--muted);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
-.code h3{margin:0;font-size:16px}
-.code pre{margin:0;font:700 17px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;overflow-x:auto;overflow-wrap:anywhere;white-space:pre-wrap}
-.small{font-size:14px;color:var(--muted);margin:0}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
-th{background:var(--soft)}
-@media(max-width:600px){
-.colh,.row{grid-template-columns:auto 1fr 54px 54px;gap:10px;padding-inline:12px}
-.colh{grid-template-columns:1fr 54px 54px}
-.strip{grid-template-columns:repeat(8,minmax(0,1fr))}
-.prof{grid-template-columns:1fr}
-.big{width:84px;height:84px;font-size:52px}
-.two{grid-template-columns:1fr}}
-</style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
 
-<header class="top band"><div class="wrap">
-<h1>Tes Gaya Perilaku DISC</h1>
-<p>LDK Karang Taruna Kelurahan Kalisari</p>
-</div></header>
+  --red: #c81e32;
+  --red-hover: #a91628;
+  --red-soft: rgba(200, 30, 50, 0.1);
+  --onred: #ffffff;
+
+  --yel: #e59a08;
+  --yel-soft: rgba(229, 154, 8, 0.14);
+  --yel-ink: #925800;
+
+  --D: #dc2626;
+  --D-soft: rgba(220, 38, 38, 0.12);
+  --I: #d97706;
+  --I-soft: rgba(217, 119, 6, 0.14);
+  --S: #059669;
+  --S-soft: rgba(5, 150, 105, 0.12);
+  --C: #2563eb;
+  --C-soft: rgba(37, 99, 235, 0.12);
+
+  --k-bg: #1e293b;
+  --k-ink: #ffffff;
+  --k-soft: rgba(30, 41, 59, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0f14;
+    --surface: #131922;
+    --surface-2: #1a222e;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: #243041;
+    --line-strong: #334155;
+
+    --red: #ef4459;
+    --red-hover: #f86173;
+    --red-soft: rgba(239, 68, 89, 0.16);
+    --onred: #ffffff;
+
+    --yel: #fbbf24;
+    --yel-soft: rgba(251, 191, 36, 0.14);
+    --yel-ink: #fcd34d;
+
+    --D: #f87171;
+    --D-soft: rgba(248, 113, 113, 0.16);
+    --I: #fbbf24;
+    --I-soft: rgba(251, 191, 36, 0.16);
+    --S: #34d399;
+    --S-soft: rgba(52, 211, 153, 0.16);
+    --C: #60a5fa;
+    --C-soft: rgba(96, 165, 250, 0.16);
+
+    --k-bg: #e2e8f0;
+    --k-ink: #0f172a;
+    --k-soft: rgba(226, 232, 240, 0.12);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 44px -8px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f14;
+  --surface: #131922;
+  --surface-2: #1a222e;
+  --ink: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #243041;
+  --line-strong: #334155;
+
+  --red: #ef4459;
+  --red-hover: #f86173;
+  --red-soft: rgba(239, 68, 89, 0.16);
+  --onred: #ffffff;
+
+  --yel: #fbbf24;
+  --yel-soft: rgba(251, 191, 36, 0.14);
+  --yel-ink: #fcd34d;
+
+  --D: #f87171;
+  --D-soft: rgba(248, 113, 113, 0.16);
+  --I: #fbbf24;
+  --I-soft: rgba(251, 191, 36, 0.16);
+  --S: #34d399;
+  --S-soft: rgba(52, 211, 153, 0.16);
+  --C: #60a5fa;
+  --C-soft: rgba(96, 165, 250, 0.16);
+
+  --k-bg: #e2e8f0;
+  --k-ink: #0f172a;
+  --k-soft: rgba(226, 232, 240, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 44px -8px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yel);
+  outline-offset: 2px;
+}
+
+/* Header */
+.top {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #b3122e 0%, #d41d38 55%, #9a0d25 100%);
+  color: #ffffff;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
+  padding-bottom: 26px;
+  border-bottom: 4px solid var(--yel);
+  box-shadow: 0 4px 20px rgba(179, 18, 46, 0.22);
+}
+
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 88% 15%, rgba(251, 191, 36, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.band {
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.top-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.org-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  margin-bottom: 10px;
+}
+
+.org-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yel);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+}
+
+.top h1 {
+  margin: 0;
+  font-size: clamp(26px, 5.5vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.top p {
+  margin: 6px 0 0;
+  opacity: 0.9;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.theme-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s var(--ease), background 0.18s ease;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.theme-btn:active {
+  transform: scale(0.95);
+}
+
+main {
+  flex: 1;
+  padding-block: 28px 64px;
+}
+
+/* Fade-in animation */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-in {
+  animation: riseIn 0.28s var(--ease) both;
+}
+
+/* Surfaces & Cards */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Start View */
+.start {
+  display: grid;
+  gap: 20px;
+}
+
+.intro-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 18px;
+}
+
+.intro-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--red);
+  margin-top: 1px;
+}
+
+.badge-p, .badge-k {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.badge-p {
+  background: var(--red);
+  color: var(--onred);
+}
+
+.badge-k {
+  background: var(--k-bg);
+  color: var(--k-ink);
+}
+
+.ex {
+  background: linear-gradient(135deg, var(--yel-soft), rgba(229, 154, 8, 0.05));
+  border: 1px solid rgba(229, 154, 8, 0.35);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  display: grid;
+  gap: 10px;
+}
+
+.ex-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--yel-ink);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ex-mini {
+  display: grid;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ex-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.ex-pill {
+  width: 30px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.ex-pill.on-p {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.ex-pill.on-k {
+  background: var(--k-bg);
+  border-color: var(--k-bg);
+  color: var(--k-ink);
+}
+
+/* Form */
+.form-card {
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 16px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.field input {
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--red);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--red-soft);
+}
+
+.err {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 20px;
+  margin: 0;
+}
+
+.err:empty {
+  display: none;
+}
+
+/* Buttons */
+.nav {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s var(--ease), background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn.main {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--onred);
+  box-shadow: 0 4px 14px rgba(200, 30, 50, 0.28);
+}
+
+.btn.main:hover:not(:disabled) {
+  background: var(--red-hover);
+  border-color: var(--red-hover);
+  box-shadow: 0 6px 18px rgba(200, 30, 50, 0.36);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Test View Progress & Strip */
+.progress-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 12px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.progress-count {
+  color: var(--red);
+  background: var(--red-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pbar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.pbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red), var(--yel));
+  transition: width 0.35s var(--ease);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.strip button {
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.15s ease;
+}
+
+.strip button:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.strip button.done {
+  background: var(--yel-soft);
+  border-color: rgba(229, 154, 8, 0.5);
+  color: var(--yel-ink);
+}
+
+.strip button.cur {
+  border: 2px solid var(--red);
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 800;
+}
+
+/* Question Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.card-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-2);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.q-badge b {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.q-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.colh {
+  display: grid;
+  grid-template-columns: 1fr 68px 68px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding: 10px 18px 6px;
+  text-align: center;
+  gap: 10px;
+}
+
+.colh :first-child {
+  text-align: left;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24px 1fr 68px 68px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  transition: background 0.18s ease;
+}
+
+.row.sel-p {
+  background: var(--red-soft);
+}
+
+.row.sel-k {
+  background: var(--k-soft);
+}
+
+.row .l {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+}
+
+.row.sel-p .l {
+  background: var(--red);
+  color: #fff;
+}
+
+.row.sel-k .l {
+  background: var(--k-bg);
+  color: var(--k-ink);
+}
+
+.row .w {
+  font-size: clamp(16px, 3.4vw, 19px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.mark {
+  height: 48px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: transform 0.14s var(--ease), background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mark:hover {
+  background: var(--surface-2);
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+.mark:active {
+  transform: scale(0.94);
+}
+
+.mark[aria-pressed="true"].p {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--onred);
+  box-shadow: 0 4px 12px rgba(200, 30, 50, 0.28);
+}
+
+.mark[aria-pressed="true"].k {
+  background: var(--k-bg);
+  border-color: var(--k-bg);
+  color: var(--k-ink);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+
+.card-foot {
+  padding: 12px 18px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hint.ok {
+  color: var(--S);
+}
+
+.warn-note {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  color: var(--yel-ink);
+  background: var(--yel-soft);
+  border: 1px solid rgba(229, 154, 8, 0.3);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* Result View */
+.res {
+  display: grid;
+  gap: 20px;
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.big {
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 62px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.28);
+}
+
+.hero-meta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.hero-card h2 {
+  margin: 0;
+  font-size: clamp(22px, 4.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.gaya {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--yel-ink);
+  background: var(--yel-soft);
+  border: 1px solid rgba(229, 154, 8, 0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* Bars Card */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-card h3 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.bars {
+  display: grid;
+  gap: 12px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr 48px;
+  align-items: center;
+  gap: 0;
+}
+
+.bar .t {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.bar .neg, .bar .pos {
+  height: 28px;
+  position: relative;
+  background: var(--surface-2);
+}
+
+.bar .neg {
+  border-radius: 6px 0 0 6px;
+  border-right: 2px solid var(--ink-2);
+}
+
+.bar .pos {
+  border-radius: 0 6px 6px 0;
+}
+
+.bar .neg i, .bar .pos i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  transition: width 0.6s var(--ease);
+}
+
+.bar .neg i {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.bar .pos i {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.bar .v {
+  text-align: right;
+  font-weight: 800;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr 48px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.axis span:nth-child(2) { text-align: left; }
+.axis span:nth-child(3) { text-align: right; }
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Profile Bento Grid */
+.prof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.prof-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 4px;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.prof-item b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+}
+
+.prof-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* Code / Committee Card */
+.code {
+  background: var(--surface);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.code h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font: 700 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+/* Details & Table */
+.details-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.details-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.details-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.details-box summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.details-box[open] summary::after {
+  content: "−";
+}
+
+.tbl {
+  overflow-x: auto;
+  margin-top: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  background: var(--surface-2);
+  font-weight: 700;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .intro-card, .form-card, .section-card, .code {
+    padding: 18px 16px;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .strip {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .colh, .row {
+    grid-template-columns: 24px 1fr 54px 54px;
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .colh {
+    grid-template-columns: 1fr 54px 54px;
+  }
+  .mark {
+    height: 44px;
+    border-radius: 10px;
+  }
+  .hero-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .big {
+    width: 78px;
+    height: 78px;
+    font-size: 48px;
+    border-radius: 18px;
+  }
+  .prof {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap top-inner">
+    <div>
+      <div class="org-pill"><span class="org-dot"></span>LDK Karang Taruna · Kel. Kalisari</div>
+      <h1>Tes Gaya Perilaku DISC</h1>
+      <p>Kenali gaya kepemimpinan &amp; komunikasimu dalam tim</p>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti tema tampilan" title="Ganti tema terang/gelap"></button>
+  </div>
+</header>
+
 <main class="band"><div class="wrap" id="app"></div></main>
 
 <script>
 {
 const ITEMS=[[["Tegas","D"],["Ramah","I"],["Sabar","S"],["Teliti","C"]],[["Antusias","I"],["Berani","D"],["Tenang","S"],["Rapi","C"]],[["Kompetitif","D"],["Analitis","C"],["Setia","S"],["Mudah bergaul","I"]],[["Pendengar yang baik","S"],["Hati-hati","C"],["Suka tantangan","D"],["Ekspresif","I"]],[["Optimis","I"],["Disiplin","C"],["Lugas","D"],["Konsisten","S"]],[["Taat aturan","C"],["Persuasif","I"],["Suka menolong","S"],["Berorientasi hasil","D"]],[["Ceria","I"],["Mandiri","D"],["Stabil","S"],["Perfeksionis","C"]],[["Suka bercerita","I"],["Sistematis","C"],["Rendah hati","S"],["Cepat memutuskan","D"]],[["Spontan","I"],["Kooperatif","S"],["Logis","C"],["Gigih","D"]],[["Akurat","C"],["Suka memimpin","D"],["Santai","S"],["Menyenangkan","I"]],[["Percaya diri","D"],["Dapat diandalkan","S"],["Pandai memotivasi","I"],["Detail","C"]],[["Terencana","C"],["Pantang menyerah","D"],["Menghindari konflik","S"],["Suka keramaian","I"]],[["Kritis","C"],["Ambisius","D"],["Hangat","I"],["Pengertian","S"]],[["Tertib","C"],["Lemah lembut","S"],["Kreatif","I"],["Berinisiatif","D"]],[["Penuh semangat","I"],["Berani ambil risiko","D"],["Suka rutinitas","S"],["Objektif","C"]],[["Cermat","C"],["Tangguh","D"],["Komunikatif","I"],["Pemaaf","S"]],[["Humoris","I"],["Patuh prosedur","C"],["Fokus pada target","D"],["Bersahabat","S"]],[["Suka mendukung","S"],["Waspada","C"],["Mudah percaya","I"],["Teguh pendirian","D"]],[["Berpikir mendalam","C"],["Suka bertindak cepat","D"],["Inspiratif","I"],["Penurut","S"]],[["Populer","I"],["Terukur","C"],["Tekun","S"],["Pendobrak","D"]],[["Menjaga standar","C"],["Cinta damai","S"],["Sulit diatur","D"],["Suka tampil","I"]],[["Penuh tekad","D"],["Tidak terburu-buru","S"],["Pandai meyakinkan","I"],["Faktual","C"]],[["Pembawa keceriaan","I"],["Peduli","S"],["Berwibawa","D"],["Rasional","C"]],[["Penuh pertimbangan","C"],["Suka mengendalikan","D"],["Riang","I"],["Mudah beradaptasi","S"]]];
 const PROF={"D":["Dominance","Si Pendobrak","Tegas, berorientasi hasil, suka tantangan, cepat mengambil keputusan.","Berani memimpin, mampu mengambil keputusan di saat sulit, mendorong tim mencapai target.","Kesabaran, mau mendengarkan pendapat orang lain, tidak terlalu memaksakan kehendak.","Ketua atau koordinator kegiatan, penanggung jawab lapangan, pengambil keputusan saat situasi darurat.","Langsung ke inti masalah, beri pilihan dan tanggung jawab yang jelas, hindari bertele-tele."],"I":["Influence","Si Penggerak Semangat","Ramah, antusias, komunikatif, senang bergaul dan tampil.","Membangun suasana, memotivasi orang lain, pandai meyakinkan dan menjalin relasi.","Fokus dan konsistensi, ketelitian pada detail, menepati rencana yang sudah dibuat.","Humas, MC, publikasi dan media sosial, penggalangan peserta atau sponsor.","Ajak berdiskusi dengan hangat, beri ruang menyampaikan ide, apresiasi kontribusinya."],"S":["Steadiness","Si Penjaga Kekompakan","Sabar, tenang, setia, pendengar yang baik, menjaga keharmonisan.","Dapat diandalkan, konsisten, menjaga kekompakan tim, suportif kepada anggota lain.","Keberanian menyampaikan pendapat, kesiapan menghadapi perubahan dan konflik.","Logistik, konsumsi, pendamping peserta, penjaga keberlangsungan program rutin.","Bicara dengan tenang, jelaskan perubahan secara bertahap, tunjukkan dukungan dan rasa aman."],"C":["Compliance","Si Pemikir Teliti","Teliti, sistematis, analitis, taat aturan, menjaga kualitas.","Perencanaan matang, akurat dalam data dan administrasi, kritis terhadap risiko.","Fleksibilitas, kecepatan mengambil keputusan, tidak terlalu perfeksionis.","Sekretaris, bendahara, penyusun rundown dan TOR, evaluasi program.","Siapkan data dan alasan yang jelas, beri waktu untuk berpikir, hindari keputusan mendadak."]};
-const T=["D","I","S","C"], L=["A","B","C","D"], N=ITEMS.length, KEY="disc-kalisari-v1";
+const T=["D","I","S","C"], L=["A","B","C","D"], N=ITEMS.length, KEY="disc-kalisari-v1", THEME_KEY="disc-kalisari-theme";
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const blank=()=>({view:"start",nama:"",kel:"",cur:0,p:Array(N).fill(null),k:Array(N).fill(null)});
 let S=blank(), timer=null;
+
+const SUN_SVG=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+const MOON_SVG=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
+function isDark(){
+  const t=document.documentElement.getAttribute("data-theme");
+  if(t==="dark")return true;
+  if(t==="light")return false;
+  return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function syncThemeBtn(){
+  const btn=document.getElementById("themeToggle");
+  if(!btn)return;
+  btn.innerHTML=isDark()?SUN_SVG:MOON_SVG;
+  btn.setAttribute("aria-label",isDark()?"Ubah ke mode terang":"Ubah ke mode gelap");
+}
+
+function initTheme(){
+  try{
+    const saved=localStorage.getItem(THEME_KEY);
+    if(saved==="light"||saved==="dark")document.documentElement.setAttribute("data-theme",saved);
+  }catch(e){}
+  syncThemeBtn();
+  const btn=document.getElementById("themeToggle");
+  if(btn)btn.onclick=()=>{
+    const next=isDark()?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(THEME_KEY,next)}catch(e){}
+    syncThemeBtn();
+  };
+}
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&Array.isArray(v.p)&&v.p.length===N)return v}catch(e){}return null}
 const done=i=>S.p[i]!==null&&S.k[i]!==null;
@@ -125,23 +1224,39 @@ function render(){
 
 function renderStart(){
   const resume=nDone()>0;
-  app.innerHTML=`<section class="start">
-  <div><h2>Kenali gaya perilakumu</h2><p class="small" style="margin-top:4px">24 nomor, sekitar 10 menit. Tidak ada jawaban benar atau salah, dan tidak ada tipe yang lebih baik dari yang lain.</p></div>
-  <ol class="steps">
-    <li>Setiap nomor berisi 4 kata.</li>
-    <li>Tekan <b>P</b> pada satu kata yang <b>paling</b> menggambarkan dirimu.</li>
-    <li>Tekan <b>K</b> pada satu kata yang <b>paling tidak</b> menggambarkan dirimu.</li>
-    <li>Jawab sesuai dirimu sehari-hari, bukan seperti yang kamu inginkan.</li>
-  </ol>
-  <div class="ex"><b>Contoh:</b> dari Pendiam, Bersemangat, Pemalu, Teliti, jika kamu orang yang bersemangat dan jarang diam, tekan P pada Bersemangat dan K pada Pendiam.</div>
-  <form id="f" class="start" novalidate>
+  app.innerHTML=`<section class="start anim-in">
+  <div class="intro-card">
+    <div class="intro-head">
+      <h2>Kenali gaya perilakumu</h2>
+      <div class="meta-chips">
+        <span class="chip">24 Nomor</span>
+        <span class="chip">± 10 Menit</span>
+        <span class="chip">Tanpa jawaban benar / salah</span>
+      </div>
+    </div>
+    <ol class="steps-grid">
+      <li class="step-item"><span class="step-num">1</span><span>Setiap nomor berisi 4 kata sifat.</span></li>
+      <li class="step-item"><span class="step-num">2</span><span>Tekan <span class="badge-p">P</span> pada satu kata yang <b>paling</b> menggambarkan dirimu.</span></li>
+      <li class="step-item"><span class="step-num">3</span><span>Tekan <span class="badge-k">K</span> pada satu kata yang <b>paling tidak</b> menggambarkan dirimu.</span></li>
+      <li class="step-item"><span class="step-num">4</span><span>Jawab sesuai dirimu sehari-hari, bukan yang kamu inginkan.</span></li>
+    </ol>
+    <div class="ex">
+      <div class="ex-title">Contoh Pengisian</div>
+      <div>Misal dari 4 kata di bawah, kamu orang yang bersemangat dan jarang diam:</div>
+      <div class="ex-mini">
+        <div class="ex-row"><span>Bersemangat <i>(paling sesuai)</i></span><span class="ex-pills"><span class="ex-pill on-p">P</span><span class="ex-pill">K</span></span></div>
+        <div class="ex-row"><span>Pendiam <i>(paling tidak sesuai)</i></span><span class="ex-pills"><span class="ex-pill">P</span><span class="ex-pill on-k">K</span></span></div>
+      </div>
+    </div>
+  </div>
+  <form id="f" class="form-card" novalidate>
     <div class="two">
-      <div class="field"><label for="nama">Nama</label><input id="nama" autocomplete="name" value="${esc(S.nama)}" required></div>
+      <div class="field"><label for="nama">Nama Lengkap</label><input id="nama" autocomplete="name" value="${esc(S.nama)}" placeholder="Masukkan namamu" required></div>
       <div class="field"><label for="kel">Kelompok</label><input id="kel" value="${esc(S.kel)}" placeholder="Misal: 3"></div>
     </div>
     <p class="err" id="err"></p>
-    <div class="nav" style="margin-top:0">
-      <button class="btn main" type="submit">${resume?`Lanjutkan (${nDone()}/24 terjawab)`:"Mulai tes"}</button>
+    <div class="nav" style="margin-top:4px">
+      <button class="btn main" type="submit">${resume?`Lanjutkan (${nDone()}/24 terjawab)`:"Mulai Tes"} →</button>
       ${resume?`<button class="btn" type="button" id="reset">Mulai dari awal</button>`:""}
     </div>
   </form></section>`;
@@ -157,34 +1272,54 @@ function renderStart(){
 }
 
 function renderTest(){
-  const i=S.cur, it=ITEMS[i];
+  const i=S.cur, it=ITEMS[i], count=nDone(), pct=Math.round(count/N*100);
   const strip=ITEMS.map((_,j)=>`<button class="${done(j)?"done":""} ${j===i?"cur":""}" data-go="${j}" aria-label="Nomor ${j+1}${done(j)?", terjawab":""}">${j+1}</button>`).join("");
   let hint="";
-  if(S.p[i]===null&&S.k[i]===null)hint="Pilih satu P dan satu K.";
-  else if(S.p[i]===null)hint="Sekarang pilih P, kata yang paling menggambarkan dirimu.";
-  else if(S.k[i]===null)hint="Sekarang pilih K, kata yang paling tidak menggambarkan dirimu.";
-  else hint="Lengkap.";
-  const all=nDone()===N;
-  app.innerHTML=`<nav class="strip" aria-label="Nomor soal">${strip}</nav>
+  if(S.p[i]===null&&S.k[i]===null)hint="Pilih satu P (paling sesuai) dan satu K (paling tidak sesuai).";
+  else if(S.p[i]===null)hint="Sekarang pilih P — kata yang paling menggambarkan dirimu.";
+  else if(S.k[i]===null)hint="Sekarang pilih K — kata yang paling tidak menggambarkan dirimu.";
+  else hint="Nomor ini sudah lengkap.";
+  const all=count===N;
+  app.innerHTML=`<div class="anim-in">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Progres Pengisian</span>
+      <span class="progress-count">${count} / ${N} terjawab (${pct}%)</span>
+    </div>
+    <div class="pbar"><div class="pbar-fill" style="width:${pct}%"></div></div>
+    <nav class="strip" aria-label="Nomor soal">${strip}</nav>
+  </div>
   <div class="card" role="group" aria-labelledby="qh">
-    <div class="card-h"><b id="qh">No. ${i+1}</b><span>${esc(S.nama)} · ${nDone()} dari 24 terjawab</span></div>
-    <div class="colh"><span>Kata</span><span>P</span><span>K</span></div>
-    ${it.map(([w],j)=>`<div class="row"><span class="l">${L[j]}</span><span class="w">${esc(w)}</span>
-      <button class="mark p" data-p="${j}" aria-pressed="${S.p[i]===j}" aria-label="Paling sesuai: ${esc(w)}">P</button>
-      <button class="mark k" data-k="${j}" aria-pressed="${S.k[i]===j}" aria-label="Paling tidak sesuai: ${esc(w)}">K</button></div>`).join("")}
+    <div class="card-h">
+      <div class="q-badge"><b id="qh">No. ${i+1}</b><span class="small">dari ${N}</span></div>
+      <span class="q-user">${esc(S.nama)}${S.kel?` · Kel. ${esc(S.kel)}`:""}</span>
+    </div>
+    <div class="colh"><span>Kata Sifat</span><span>P</span><span>K</span></div>
+    ${it.map(([w],j)=>{
+      const isP=S.p[i]===j, isK=S.k[i]===j;
+      return `<div class="row ${isP?"sel-p":isK?"sel-k":""}">
+        <span class="l">${L[j]}</span>
+        <span class="w">${esc(w)}</span>
+        <button class="mark p" data-p="${j}" aria-pressed="${isP}" aria-label="Paling sesuai: ${esc(w)}">P</button>
+        <button class="mark k" data-k="${j}" aria-pressed="${isK}" aria-label="Paling tidak sesuai: ${esc(w)}">K</button>
+      </div>`;
+    }).join("")}
+    <div class="card-foot">
+      <p class="hint ${done(i)?"ok":""}" aria-live="polite">${done(i)?"✓ ":""}${hint}</p>
+    </div>
   </div>
-  <p class="hint ${done(i)?"ok":""}" aria-live="polite">${hint}</p>
   <div class="nav">
-    <button class="btn" id="prev" ${i===0?"disabled":""}>Sebelumnya</button>
-    ${all?`<button class="btn main" id="fin">Lihat hasil</button>`:`<button class="btn main" id="next" ${i===N-1?"disabled":""}>Berikutnya</button>`}
+    <button class="btn" id="prev" ${i===0?"disabled":""}>← Sebelumnya</button>
+    ${all?`<button class="btn main" id="fin">Lihat Hasil →</button>`:`<button class="btn main" id="next" ${i===N-1?"disabled":""}>Berikutnya →</button>`}
   </div>
-  ${!all&&i===N-1&&done(i)?`<p class="small" style="margin-top:12px">Masih ada nomor yang belum lengkap. Nomor yang sudah terjawab berwarna kuning di atas.</p>`:""}`;
-  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.cur=+b.dataset.go;render()});
+  ${!all&&i===N-1&&done(i)?`<p class="warn-note">Masih ada nomor yang belum lengkap. Klik nomor yang belum berwarna kuning di atas untuk melengkapinya.</p>`:""}
+  </div>`;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{clearTimeout(timer);S.cur=+b.dataset.go;render()});
   app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>pick("p",+b.dataset.p));
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>pick("k",+b.dataset.k));
-  document.getElementById("prev").onclick=()=>{S.cur--;render()};
-  const nx=document.getElementById("next"); if(nx)nx.onclick=()=>{S.cur++;render()};
-  const fn=document.getElementById("fin"); if(fn)fn.onclick=()=>{S.view="result";render();window.scrollTo(0,0)};
+  document.getElementById("prev").onclick=()=>{clearTimeout(timer);S.cur--;render()};
+  const nx=document.getElementById("next"); if(nx)nx.onclick=()=>{clearTimeout(timer);S.cur++;render()};
+  const fn=document.getElementById("fin"); if(fn)fn.onclick=()=>{clearTimeout(timer);S.view="result";render();window.scrollTo(0,0)};
 }
 
 function pick(kind,j){
@@ -213,53 +1348,64 @@ function renderResult(){
   const codeP=S.p.map(x=>L[x]).join(""), codeK=S.k.map(x=>L[x]).join("");
   const bars=sc.map(x=>{const w=Math.abs(x.s)/max*100,c=`var(--${x.t})`;
     return `<div class="bar" aria-label="${x.t} skor ${x.s}"><span class="t" style="color:${c}">${x.t}</span>
-    <span class="neg">${x.s<0?`<i style="width:${w}%;background:${c};opacity:.55"></i>`:""}</span>
+    <span class="neg">${x.s<0?`<i style="width:${w}%;background:${c};opacity:.6"></i>`:""}</span>
     <span class="pos">${x.s>0?`<i style="width:${w}%;background:${c}"></i>`:""}</span>
     <span class="v">${x.s>0?"+":""}${x.s}</span></div>`}).join("");
-  app.innerHTML=`<section class="res">
-  <div class="hero"><div class="big" style="background:var(--${dom})">${dom}</div>
-    <div><p style="margin:0">${esc(S.nama)}${S.kel?` · Kelompok ${esc(S.kel)}`:""}</p>
-    <h2>${pr[0]}, ${pr[1]}</h2>
-    <span class="gaya">Gaya ${gaya}</span></div></div>
-  <div><h3 style="margin:0 0 10px;font-size:17px">Profil skormu</h3>
-    <div class="bars">${bars}</div>
-    <div class="axis"><span></span><span>jarang muncul</span><span>sering muncul</span><span></span></div>
-    <p class="small" style="margin-top:8px">Skor = jumlah P dikurangi jumlah K, dari -24 sampai 24. Setiap orang punya keempatnya; tipe dominan hanya yang paling sering muncul.</p></div>
-  <div class="prof">
-    <div style="border-color:var(--${dom})"><b>Ciri utama</b><p>${pr[2]}</p></div>
-    <div style="border-color:var(--${dom})"><b>Kekuatan</b><p>${pr[3]}</p></div>
-    <div style="border-color:var(--${dom})"><b>Perlu dikembangkan</b><p>${pr[4]}</p></div>
-    <div style="border-color:var(--${dom})"><b>Peran yang cocok di Karang Taruna</b><p>${pr[5]}</p></div>
-    <div style="border-color:var(--${dom})"><b>Cara berkomunikasi denganmu</b><p>${pr[6]}</p></div>
-    <div style="border-color:var(--${gaya[1]})"><b>Tipe kedua: ${gaya[1]} (${PROF[gaya[1]][0]})</b><p>${PROF[gaya[1]][2]}</p></div>
+  app.innerHTML=`<section class="res anim-in">
+  <div class="hero-card">
+    <div class="big" style="background:var(--${dom})">${dom}</div>
+    <div>
+      <p class="hero-meta">${esc(S.nama)}${S.kel?` · Kelompok ${esc(S.kel)}`:""}</p>
+      <h2>${pr[0]} — ${pr[1]}</h2>
+      <span class="gaya">Gaya ${gaya}</span>
+    </div>
   </div>
-  <div class="code"><h3>Tunjukkan ke panitia</h3>
-    <p class="small">Kode jawaban untuk direkap di file Excel (sheet Simulasi Peserta, kolom P1–P24 dan K1–K24).</p>
+  <div class="section-card">
+    <h3>Profil Skormu</h3>
+    <div class="bars">${bars}</div>
+    <div class="axis"><span></span><span>Jarang muncul</span><span>Sering muncul</span><span></span></div>
+    <p class="small" style="margin-top:10px">Skor = jumlah P dikurangi jumlah K, dari -24 sampai +24. Setiap orang memiliki keempat dimensi; tipe dominan adalah yang paling sering muncul.</p>
+  </div>
+  <div class="prof">
+    <div class="prof-item" style="border-top-color:var(--${dom})"><b>Ciri utama</b><p>${pr[2]}</p></div>
+    <div class="prof-item" style="border-top-color:var(--${dom})"><b>Kekuatan</b><p>${pr[3]}</p></div>
+    <div class="prof-item" style="border-top-color:var(--${dom})"><b>Perlu dikembangkan</b><p>${pr[4]}</p></div>
+    <div class="prof-item" style="border-top-color:var(--${dom})"><b>Peran yang cocok di Karang Taruna</b><p>${pr[5]}</p></div>
+    <div class="prof-item" style="border-top-color:var(--${dom})"><b>Cara berkomunikasi denganmu</b><p>${pr[6]}</p></div>
+    <div class="prof-item" style="border-top-color:var(--${gaya[1]})"><b>Tipe kedua: ${gaya[1]} (${PROF[gaya[1]][0]})</b><p>${PROF[gaya[1]][2]}</p></div>
+  </div>
+  <div class="code">
+    <div>
+      <h3>Tunjukkan ke Panitia</h3>
+      <p class="small" style="margin-top:4px">Kode jawaban untuk direkap di file Excel (sheet Simulasi Peserta, kolom P1–P24 dan K1–K24).</p>
+    </div>
     <pre id="code">${esc(S.nama)}${S.kel?" / Kel "+esc(S.kel):""}
 P: ${codeP}
 K: ${codeK}
 D ${sc[0].s} · I ${sc[1].s} · S ${sc[2].s} · C ${sc[3].s} · Gaya ${gaya}</pre>
-    <div class="nav" style="margin-top:4px;justify-content:flex-start"><button class="btn" id="copy">Salin kode</button><span class="small" id="cmsg" aria-live="polite" style="align-self:center"></span></div>
+    <div class="nav" style="margin-top:0;justify-content:flex-start"><button class="btn main" id="copy">Salin Kode</button><span class="small" id="cmsg" aria-live="polite"></span></div>
   </div>
-  <details><summary style="cursor:pointer;font-weight:700">Rincian jumlah P dan K</summary>
-    <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Tipe</th><th>Jumlah P</th><th>Jumlah K</th><th>Skor</th></tr></thead>
-    <tbody>${sc.map(x=>`<tr><td style="font-weight:800;color:var(--${x.t})">${x.t}</td><td>${x.p}</td><td>${x.k}</td><td><b>${x.s}</b></td></tr>`).join("")}</tbody></table></div>
+  <details class="details-box"><summary>Rincian jumlah P dan K</summary>
+    <div class="tbl"><table><thead><tr><th>Tipe</th><th>Jumlah P</th><th>Jumlah K</th><th>Skor</th></tr></thead>
+    <tbody>${sc.map(x=>`<tr><td style="font-weight:800;color:var(--${x.t})">${x.t}</td><td>${x.p}</td><td>${x.k}</td><td><b>${x.s>0?"+":""}${x.s}</b></td></tr>`).join("")}</tbody></table></div>
   </details>
-  <div class="nav" style="justify-content:flex-start">
-    <button class="btn" id="back">Ubah jawaban</button>
+  <div class="nav" style="justify-content:flex-start;margin-top:4px">
+    <button class="btn" id="back">← Ubah jawaban</button>
     <button class="btn" id="again">Peserta berikutnya</button>
   </div>
-  <p class="small">Tes ini alat refleksi untuk LDK, bukan tes psikologi resmi.</p>
+  <p class="small">Tes ini merupakan alat refleksi diri untuk LDK, bukan tes psikologi resmi.</p>
   </section>`;
-  document.getElementById("copy").onclick=async()=>{const m=document.getElementById("cmsg");
-    try{await navigator.clipboard.writeText(document.getElementById("code").textContent);m.textContent="Tersalin."}catch(e){m.textContent="Tidak bisa menyalin otomatis. Foto atau salin teks di atas."}};
+  document.getElementById("copy").onclick=async()=>{const m=document.getElementById("cmsg"),btn=document.getElementById("copy");
+    try{await navigator.clipboard.writeText(document.getElementById("code").textContent);btn.textContent="Tersalin ✓";m.textContent="Kode siap ditempel.";setTimeout(()=>{btn.textContent="Salin Kode"},2200)}catch(e){m.textContent="Tidak bisa menyalin otomatis. Foto atau salin teks di atas."}};
   document.getElementById("back").onclick=()=>{S.view="test";S.cur=0;render()};
   const ag=document.getElementById("again");
   ag.onclick=()=>{if(ag.dataset.c){S=blank();render();window.scrollTo(0,0)}else{ag.dataset.c="1";ag.textContent="Yakin? Jawaban ini akan dihapus";ag.classList.add("main")}};
 }
 
-function start(d){const v=(d&&d.p)?d:load();if(v)S=Object.assign(blank(),v);render()}
+function start(d){initTheme();const v=(d&&d.p)?d:load();if(v)S=Object.assign(blank(),v);render()}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+</body>
+</html>
